@@ -707,6 +707,13 @@ a.df-card:hover .df-card__more svg { transform: translateX(4px); }
   gap: 0.9rem;
   width: max-content;
   animation: df-marquee 46s linear infinite;
+  will-change: transform;
+}
+.df-marquee__track + .df-marquee__track { margin-top: 0.9rem; }
+// second row scrolls the opposite way
+.df-marquee__track--reverse {
+  animation-direction: reverse;
+  animation-duration: 52s;
 }
 .df-marquee:hover .df-marquee__track { animation-play-state: paused; }
 @keyframes df-marquee { to { transform: translateX(-50%); } }

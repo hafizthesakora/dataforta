@@ -7,7 +7,12 @@ import CTA from "@/components/CTA";
 
 export default function HomePage() {
   const featured = solutions.slice(0, 6);
-  const marquee = [...partners, ...partners];
+  // Split the roster into two rows that scroll in opposite directions.
+  const mid = Math.ceil(partners.length / 2);
+  const rowA = partners.slice(0, mid);
+  const rowB = partners.slice(mid);
+  const marqueeA = [...rowA, ...rowA];
+  const marqueeB = [...rowB, ...rowB];
 
   return (
     <>
@@ -86,7 +91,25 @@ export default function HomePage() {
           </p>
           <div className="df-marquee">
             <div className="df-marquee__track">
-              {marquee.map((p, i) => (
+              {marqueeA.map((p, i) => (
+                <span className="df-chip" key={i}>
+                  {p.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      className="df-chip__logo"
+                      src={p.logo}
+                      alt={p.name}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className="df-chip__dot" />
+                  )}
+                  {p.name}
+                </span>
+              ))}
+            </div>
+            <div className="df-marquee__track df-marquee__track--reverse">
+              {marqueeB.map((p, i) => (
                 <span className="df-chip" key={i}>
                   {p.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
