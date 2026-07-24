@@ -2,6 +2,7 @@ import { Inter, Space_Grotesk, Roboto_Slab } from "next/font/google";
 import "./globals.scss";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Loader from "@/components/Loader";
 import { site } from "@/lib/data";
 
 const inter = Inter({
@@ -57,6 +58,7 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${spaceGrotesk.variable} ${robotoSlab.variable}`}
     >
       <body>
+        <Loader />
         <Navbar />
         <main>{children}</main>
         <Footer />
